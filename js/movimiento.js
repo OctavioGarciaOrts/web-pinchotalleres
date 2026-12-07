@@ -1,4 +1,4 @@
-// Pincho Facturación — lo que se mueve en la página (no hace falta tocar nada aquí)
+// Pincho Talleres — lo que se mueve en la página (no hace falta tocar nada aquí)
 // · El fondo en movimiento del programa (el mismo dibujo que FondoAnimado.cs de Pincho.Shell)
 // · La pantalla de Inicio en directo: reloj, saludo, tarjetas que cuentan, gráfico y listas
 // · Detalles que se animan al llegar a la vista: el total de funciones, el QR de VERI*FACTU y los pasos
@@ -258,7 +258,7 @@
     var hoy = new Date(), anio = hoy.getFullYear(), mes = hoy.getMonth(), dia = hoy.getDate();
     var parte = dia / new Date(anio, mes + 1, 0).getDate();
     var r2 = function (v) { return Math.round(v * 100) / 100; };
-    var BASE = [15230.40, 16840.15, 19120.80, 17650.35, 20310.60, 21480.25, 18900.70, 12360.10, 19870.45, 21140.90, 20050.30, 22780.65];
+    var BASE = [4920.40, 5310.15, 5880.80, 6150.35, 5740.60, 6620.25, 7210.70, 3460.10, 6070.45, 5890.90, 5620.30, 4980.65];
     var CRECE = [1.111, 1.075, 1.116, 1.104, 1.121, 1.078, 1.092, 1.131, 1.094, 1.108, 1.112, 1.097];
     var anterior = BASE.slice();
     var actual = BASE.map(function (v, m) { return m < mes ? r2(v * CRECE[m]) : m === mes ? r2(v * CRECE[m] * parte) : 0; });
@@ -268,12 +268,12 @@
       ano: r2(suma(actual, mes + 1)), anoAnt: r2(suma(anterior, mes) + anterior[mes] * parte)
     };
     var VENCIDOS = [
-      ['Reformas Palmeral S. L.', 112, 1245.60], ['Talleres Mediterráneo', 96, 860.00], ['Cristalería del Centro', 64, 432.30],
-      ['Electro Hogar Sur', 38, 718.40], ['Panadería La Espiga', 21, 389.90], ['Asesoría Romero y Asociados', 12, 666.40]
+      ['Transportes de Ejemplo S. L.', 97, 612.40], ['Autoescuela de Ejemplo', 64, 389.75], ['Juan Pérez Ejemplo', 41, 245.30],
+      ['Reformas de Ejemplo S. L.', 33, 518.90], ['Ana García Ejemplo', 18, 156.20], ['Distribuciones Levante S. L.', 9, 484.39]
     ];
     var MEJORES = [
-      ['Distribuciones Levante S. L.', 34, 13.7], ['Reformas Palmeral S. L.', 22, 9.3], ['Talleres Mediterráneo', 41, 8.6],
-      ['Electro Hogar Sur', 17, 6.9], ['Cristalería del Centro', 12, 5.8], ['Panadería La Espiga', 48, 4.4]
+      ['Transportes de Ejemplo S. L.', 31, 14.2], ['Distribuciones Levante S. L.', 24, 9.8], ['Autoescuela de Ejemplo', 19, 7.5],
+      ['Reformas de Ejemplo S. L.', 12, 5.1], ['Juan Pérez Ejemplo', 6, 2.3], ['Ana García Ejemplo', 4, 1.6]
     ];
     var conIva = false, tipo = 'barras', visto = false;
 
@@ -315,19 +315,17 @@
       $('[data-titulo="grafico"]').textContent = 'Facturado por meses (' + iva + ')';
       var vm = variacion(datos.mes, datos.mesAnt), va = variacion(datos.ano, datos.anoAnt);
       var dm = $('[data-detalle="mes"]'), da = $('[data-detalle="ano"]');
-      dm.textContent = num(Math.max(1, Math.round(datos.mes / 806)), 0) + ' facturas · ' + vm.texto + ' sobre 1-' + dia + ' ' + MESES[mes] + ' ' + (anio - 1) + ' (' + eur(datos.mesAnt * k) + ')';
-      da.textContent = num(Math.round(datos.ano / 832), 0) + ' facturas · ' + va.texto + ' sobre ' + (anio - 1) + ' a la misma fecha (' + eur(datos.anoAnt * k) + ')';
+      dm.textContent = num(Math.max(1, Math.round(datos.mes / 243)), 0) + ' facturas · ' + vm.texto + ' sobre ' + MESES[mes] + ' ' + (anio - 1);
+      da.textContent = num(Math.round(datos.ano / 243), 0) + ' facturas · ' + va.texto + ' sobre ' + (anio - 1) + ' a la misma fecha';
       dm.className = 't-detalle ' + (vm.bien ? 'bien' : 'mal');
       da.className = 't-detalle ' + (va.bien ? 'bien' : 'mal');
       contar($('[data-valor="mes"]'), datos.mes * k, 2, ' €', desdeCero);
       contar($('[data-valor="ano"]'), datos.ano * k, 2, ' €', desdeCero);
-      $('[data-detalle="albaranes"]').textContent = eur(2140 * k) + ' · ' + iva;
-      $('[data-detalle="compras"]').textContent = '14 documentos · ' + eur(3512.90) + ' el mismo mes de ' + (anio - 1);
       if (desdeCero) {
-        contar($('[data-valor="pendiente"]'), 31245.80, 2, ' €', true);
-        contar($('[data-valor="borradores"]'), 3, 0, '', true);
-        contar($('[data-valor="albaranes"]'), 5, 0, '', true);
-        contar($('[data-valor="compras"]'), 3870.25, 2, ' €', true);
+        contar($('[data-valor="ordenes"]'), 12, 0, '', true);
+        contar($('[data-valor="peticiones"]'), 6, 0, '', true);
+        contar($('[data-valor="avisos"]'), 19, 0, '', true);
+        contar($('[data-valor="pendiente"]'), 5794.58, 2, ' €', true);
       }
     }
 
@@ -439,28 +437,22 @@
       var f = new Date(hoy.getTime() - diasAtras * 864e5);
       return { texto: dos(f.getDate()) + '/' + dos(f.getMonth() + 1) + '/' + f.getFullYear(), anio: f.getFullYear() };
     }
-    var SEMANA = [[1, 'Cobro', 'Distribuciones Levante S. L.', 1820.40], [2, 'Pago', 'Suministros Industriales del Este', 645.00],
-      [3, 'Cobro', 'Electro Hogar Sur', 418.25], [4, 'Cobro', 'Talleres Mediterráneo', 2310.00], [5, 'Pago', 'Papelería Central', 96.80], [6, 'Cobro', 'Panadería La Espiga', 389.90]];
-    var PRESUPUESTOS = [['Reformas Palmeral S. L.', 2, 4850.00], ['Cristalería del Centro', 5, 1236.40], ['Asesoría Romero y Asociados', 8, 720.00],
-      ['Electro Hogar Sur', 12, 2980.75], ['Talleres Mediterráneo', 15, 615.30], ['Distribuciones Levante S. L.', 21, 9420.00]];
-    var STOCK = [[1043, 'Papel A4 80 g (caja 5 paquetes)', 3, 10], [2210, 'Tóner impresora láser negro', 1, 4], [3105, 'Rollo térmico 80 mm', 12, 40],
-      [4012, 'Etiquetas adhesivas 70×37', 2, 6], [5120, 'Archivador de palanca A4', 4, 12], [6008, 'Bolígrafo azul (caja 50)', 1, 3]];
+    var ORDENES = [[1284, 'Furgoneta · 1234 KLM', 'Transportes de Ejemplo S. L.', 'En recepción', 0], [1283, 'Turismo · 5678 HJT', 'Ana García Ejemplo', 'En reparación', 1],
+      [1281, 'Turismo · 9012 GBN', 'Juan Pérez Ejemplo', 'Esperando recambios', 2], [1279, 'Furgoneta · 3456 LDF', 'Reformas de Ejemplo S. L.', 'Esperando recambios', 3],
+      [1276, 'Turismo · 7890 JRS', 'Autoescuela de Ejemplo', 'En pausa', 5], [1272, 'Turismo · 2345 KPW', 'Distribuciones Levante S. L.', 'Terminada', 6]];
+    var VENDIDOS = [['Aceite 5W30 sintético (litro)', 'Lubricantes', 612, 5508.00], ['Filtro de aceite', 'Filtros', 184, 1656.00], ['Pastillas de freno delanteras', 'Frenos', 96, 4128.00],
+      ['Filtro de aire', 'Filtros', 121, 1452.00], ['Escobillas limpiaparabrisas', 'Accesorios', 88, 1144.00], ['Neumático 205/55 R16', 'Neumáticos', 64, 4992.00]];
     function listas() {
       var k = conIva ? 1.21 : 1;
-      $('[data-tabla="semana"] tbody').innerHTML = SEMANA.map(function (r) {
-        var f = fecha(-r[0]);
-        return '<tr' + (r[1] === 'Pago' ? ' class="rojo"' : '') + '><td class="ocultable">' + f.texto + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="num">' + num(r[3], 2) + '</td></tr>';
+      $('[data-tabla="ordenes"] tbody').innerHTML = ORDENES.map(function (r) {
+        return '<tr' + (r[3] === 'En pausa' ? ' class="rojo"' : '') + '><td>OR-' + r[0] + '</td><td>' + r[1] + '</td><td class="ocultable">' + r[2] + '</td><td>' + r[3] + '</td><td class="num">' + r[4] + '</td></tr>';
       }).join('');
-      $('[data-tabla="presupuestos"] tbody').innerHTML = PRESUPUESTOS.map(function (r, i) {
-        var f = fecha(r[1]);
-        return '<tr><td>PRE-' + (342 - i * 3) + '</td><td class="ocultable">' + f.texto + '</td><td>' + r[0] + '</td><td class="num">' + num(r[2] * k, 2) + '</td><td class="num">' + r[1] + '</td></tr>';
-      }).join('');
-      $('[data-tabla="stock"] tbody').innerHTML = STOCK.map(function (r) {
-        return '<tr><td class="num">' + r[0] + '</td><td>' + r[1] + '</td><td class="num">' + r[2] + '</td><td class="num">' + r[3] + '</td></tr>';
+      $('[data-tabla="vendidos"] tbody').innerHTML = VENDIDOS.map(function (r) {
+        return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="num">' + num(r[2], 0) + '</td><td class="num">' + num(r[3] * k, 2) + '</td></tr>';
       }).join('');
       $('[data-tabla="vencidos"] tbody').innerHTML = VENCIDOS.map(function (r, i) {
         var f = fecha(r[1]);
-        return '<tr' + (r[1] > 90 ? ' class="rojo"' : '') + '><td>' + r[0] + '</td><td>FAC-' + (87 + i * 13) +
+        return '<tr' + (r[1] > 60 ? ' class="rojo"' : '') + '><td>' + r[0] + '</td><td>F-' + (205 + i * 11) +
           '</td><td class="ocultable">' + f.texto + '</td><td class="num">' + r[1] + '</td><td class="num">' + num(r[2], 2) + '</td></tr>';
       }).join('');
       $('[data-tabla="clientes"] tbody').innerHTML = MEJORES.map(function (r) {

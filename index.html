@@ -3,42 +3,431 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pincho Talleres · Próximamente</title>
-  <meta name="description" content="Pincho Talleres, de la familia de programas Pincho para Windows. Estamos preparando su web.">
+  <title>Pincho Talleres · Programa para talleres de coches, camiones y motos</title>
+  <meta name="description" content="Pincho Talleres: programa para Windows para talleres de automoción: órdenes de reparación, mecánicos en el móvil, peticiones de recambio, vehículos de cortesía, avisos de ITV y revisiones, presupuestos, facturas, almacén y cobros.">
   <meta name="theme-color" content="#0b1a30">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pincho Talleres">
+  <meta property="og:description" content="Tu taller organizado, de la recepción a la factura.">
+  <meta property="og:url" content="https://pinchotalleres.es/">
+  <meta property="og:image" content="https://pinchotalleres.es/img/og-pincho.jpg">
   <link rel="canonical" href="https://pinchotalleres.es/">
-  <link rel="icon" href="img/familia/talleres.webp" type="image/webp">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/estilos.css">
-  <style>
-    .proximamente { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 72px 0; }
-    .proximamente .logo-prox { width: 160px; height: 160px; margin: 0 auto 28px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
-    .proximamente h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
-    .proximamente .entradilla { margin: 18px auto 30px; }
-    .proximamente .datos-contacto { display: inline-grid; text-align: left; margin-top: 8px; }
-  </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<!-- El fondo en movimiento del programa, detrás de toda la página (js/movimiento.js) -->
 <canvas class="fondo-pagina fondo-vivo" data-fondo="pagina" aria-hidden="true"></canvas>
-<div class="aviso-desarrollo">Pincho Talleres está en desarrollo. Si quieres probarlo antes que nadie, <a href="#contacto">escríbenos</a>.</div>
-<main>
-<section class="proximamente">
+
+<div class="aviso-desarrollo">
+  Pincho Talleres está en desarrollo. Si quieres probarlo antes que nadie, <a href="#contacto">escríbenos</a>.
+</div>
+
+<header class="barra">
   <div class="contenedor">
-    <img class="logo-prox" src="img/familia/talleres.webp" alt="Logotipo de Pincho Talleres" width="160" height="160">
-    <p class="antetitulo"><span>Pincho</span> Talleres · programa para Windows</p>
-    <h1>Muy pronto, su web</h1>
-    <p class="entradilla">Estamos preparando la página de Pincho Talleres. Mientras tanto, cuéntanos qué necesitas y te enseñamos el programa sin compromiso.</p>
-    <ul class="datos-contacto" id="contacto">
-      <li><img src="img/iconos/correo.webp" alt="" width="64" height="64"><span><small>Correo</small><a href="mailto:correo@octaviogarciaorts.es?subject=Pincho%20Talleres">correo@octaviogarciaorts.es</a></span></li>
-      <li><img src="img/iconos/movil.webp" alt="" width="64" height="64"><span><small>Móvil</small><a href="tel:+34637442106">637 442 106</a></span></li>
-      <li><img src="img/iconos/telefono.webp" alt="" width="64" height="64"><span><small>Teléfono</small><a href="tel:+34966091133">96 609 11 33</a></span></li>
-    </ul>
+    <a class="marca" href="#">
+      <img src="img/logo-128.webp" alt="" width="58" height="58">
+      <span>Pincho <b>Talleres</b></span>
+    </a>
+    <button class="boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#incluye">Qué incluye</a></li>
+        <li><a href="#pantallas">En marcha</a></li>
+        <li><a href="#normativa">Normativa</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a class="boton boton-principal" href="#contacto">Pedir una demostración</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ PORTADA: el programa tal cual es ============ -->
+<section class="portada">
+  <div class="contenedor">
+   <div class="portada-arriba">
+    <div class="portada-logo" data-logo>
+      <span class="halo" aria-hidden="true"></span>
+      <img src="img/logo-512.webp" alt="Logotipo de Pincho Talleres" width="512" height="512" draggable="false">
+      <span class="brillo" aria-hidden="true"></span>
+    </div>
+    <div class="portada-texto">
+      <p class="antetitulo"><span>Pincho</span> Talleres · programa para Windows</p>
+      <h1 data-palabras>Tu taller en orden, de la recepción a la factura</h1>
+      <p class="rotativo" aria-hidden="true">Todo en uno: <span class="rotativo-caja"><span data-rotar="órdenes|vehículos|recambios|ITV|cortesía|presupuestos|facturas|cobros">órdenes</span></span></p>
+      <p class="entradilla">Pincho Talleres lleva las órdenes de reparación, el trabajo de cada mecánico desde el móvil, las piezas que faltan, los coches de cortesía y los avisos de ITV y revisiones, junto con presupuestos, facturas, almacén y cobros, en un solo programa para Windows. Para talleres de coches, camiones o motos.</p>
+      <div class="acciones">
+        <a class="boton boton-principal" href="#contacto">Pedir una demostración</a>
+        <a class="boton-ver" href="#pantallas">
+          <span class="ver-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span>
+          <span class="ver-texto"><b>Míralo en marcha</b></span>
+        </a>
+      </div>
+      <ul class="garantias">
+        <li>El mecánico trabaja desde el móvil</li>
+        <li>Para Windows, en tu oficina o en la nube</li>
+        <li>Hablas directamente con quien lo programa</li>
+      </ul>
+    </div>
+   </div>
+
+    <!-- La pantalla de Inicio del programa, en directo: fondo en movimiento, reloj, tarjetas y gráfico (js/movimiento.js) -->
+    <div class="escaparate">
+      <div class="escaparate-cabecera">
+        <p class="en-directo"><span class="punto" aria-hidden="true"></span>En directo: así se ve el programa al abrirlo</p>
+        <div class="interruptor" role="group" aria-label="Tema del programa">
+          <span>Tema del programa</span>
+          <span class="interruptor-botones">
+            <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+            <button type="button" data-tema="oscuro" aria-pressed="false">Oscuro</button>
+          </span>
+        </div>
+        <div class="interruptor interruptor-menu" role="group" aria-label="Menú del programa">
+          <span>Menú</span>
+          <span class="interruptor-botones">
+            <button type="button" data-menu-modo="arriba" aria-pressed="true">Arriba</button>
+            <button type="button" data-menu-modo="lateral" aria-pressed="false">Lateral</button>
+          </span>
+        </div>
+      </div>
+
+      <figure class="app" id="app" data-tema="claro" data-menu="arriba" aria-label="Recreación de la pantalla de inicio de Pincho Talleres con datos de ejemplo">
+        <canvas class="fondo-vivo" data-fondo="programa" aria-hidden="true"></canvas>
+        <div class="app-lateral" aria-hidden="true">
+          <img class="lat-logo" src="img/logo-180.webp" alt="">
+          <img src="img/programa/lateral-monitor.webp" alt="">
+          <img src="img/programa/lateral-luna.webp" alt="">
+          <img src="img/programa/lateral-aspecto.webp" alt="">
+          <img src="img/programa/lateral-gota.webp" alt="">
+          <img src="img/programa/lateral-ventanas.webp" alt="">
+          <img src="img/programa/lateral-agenda.webp" alt="">
+          <img class="lat-salir" src="img/programa/lateral-salir.webp" alt="">
+        </div>
+        <!-- Menú lateral: el programa permite llevar el menú arriba o a la izquierda -->
+        <nav class="app-menulat" aria-label="Menú lateral del programa">
+          <div class="menulat-marca"><img src="img/logo-128.webp" alt=""><span>Pincho<b>Talleres</b></span></div>
+          <div class="menulat-buscar" aria-hidden="true"><span>Buscar en el menú…</span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Maestros</button><div class="menulat-items"><ul><li><img src="img/programa/menu-clientes.webp" alt="">Clientes</li><li><img src="img/programa/menu-vehiculos.webp" alt="">Vehículos</li><li><img src="img/programa/menu-articulos.webp" alt="">Artículos</li><li><img src="img/programa/menu-operarios.webp" alt="">Operarios</li><li><img src="img/programa/menu-proveedores.webp" alt="">Proveedores</li></ul></div></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Almacén</button></div>
+          <div class="menulat-grupo abierto"><button type="button" aria-expanded="true">Facturación</button><div class="menulat-items"><ul><li>Órdenes de reparación</li><li>Presupuestos</li><li>Albaranes</li><li>Facturas</li><li>Peticiones de recambios</li><li>Visor del taller</li></ul></div></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Compras</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Tesorería</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Utilidades</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">CRM</button></div>
+        </nav>
+        <div class="app-principal">
+          <div class="app-menu">
+            <div class="menu-sup">
+              <button type="button" class="menu-op" data-menu aria-expanded="false" aria-controls="megamenu">Maestros</button>
+              <span class="menu-op">Almacén</span><span class="menu-op">Facturación</span><span class="menu-op">Compras</span><span class="menu-op">Tesorería</span><span class="menu-op">Utilidades</span><span class="menu-op">CRM</span>
+            </div>
+            <span class="menu-buscar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></span>
+            <span class="app-ventana" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="megamenu" id="megamenu" aria-label="Menú Maestros">
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-clientes.webp" alt="" loading="lazy">Clientes</span><span class="mega-op"><img src="img/programa/menu-vehiculos.webp" alt="" loading="lazy">Vehículos</span><span class="mega-op"><img src="img/programa/menu-aseguradoras.webp" alt="" loading="lazy">Aseguradoras</span><span class="mega-op"><img src="img/programa/menu-proveedores.webp" alt="" loading="lazy">Proveedores</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-articulos.webp" alt="" loading="lazy">Artículos</span><span class="mega-op"><img src="img/programa/menu-familias.webp" alt="" loading="lazy">Familias</span><span class="mega-op"><img src="img/programa/menu-grupos-familias.webp" alt="" loading="lazy">Grupos de familias</span><span class="mega-op"><img src="img/programa/menu-operarios.webp" alt="" loading="lazy">Operarios</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-tipo-iva.webp" alt="" loading="lazy">Tipos de IVA</span><span class="mega-op"><img src="img/programa/menu-formas-pago.webp" alt="" loading="lazy">Formas de pago</span><span class="mega-op"><img src="img/programa/menu-series.webp" alt="" loading="lazy">Series</span><span class="mega-op"><img src="img/programa/menu-bancos.webp" alt="" loading="lazy">Bancos</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-textos.webp" alt="" loading="lazy">Textos predeterminados</span><span class="mega-op"><img src="img/programa/menu-provincias.webp" alt="" loading="lazy">Provincias</span><span class="mega-op"><img src="img/programa/menu-paises.webp" alt="" loading="lazy">Países</span><span class="mega-op"><img src="img/programa/menu-zonas.webp" alt="" loading="lazy">Zonas</span></div>
+          </div>
+          </div>
+          <div class="app-pestanas" aria-hidden="true"><span class="pestana-inicio"><svg viewBox="0 0 24 24"><path d="M2.5 12L12 3.5l9.5 8.5h-3v8.5h-5v-6h-3v6h-5V12z"/></svg>Inicio</span><i></i></div>
+          <div class="app-inicio">
+            <div class="inicio-cabecera">
+              <span class="ejercicio" aria-hidden="true"><img src="img/programa/empresa-re.webp" alt="" width="52" height="48"><b class="flecha izq"></b><b data-anio>2026</b><b class="flecha der"></b></span>
+              <p class="saludo">
+                <span data-saludo>Buenas tardes</span><i>·</i><span data-fecha>lunes, 9 de noviembre de 2026</span><i>·</i><span class="hora"><img src="img/programa/icono-noticias.webp" alt="" width="22" height="22"><span data-hora>18:00</span></span>
+                <span class="saludo-extra"><i>·</i><span class="tiempo"><img src="img/programa/icono-tiempo.webp" alt="" width="44" height="34">21°/13°</span><span class="refran"><button type="button" data-refran="-1" aria-label="Refrán anterior">‹</button><span data-refran-texto>«Cuentas claras, amistades largas»</span><button type="button" data-refran="1" aria-label="Refrán siguiente">›</button></span></span>
+              </p>
+              <span class="usuario"><span><b>MARTA</b><small>Gerencia</small></span><span class="avatar" aria-hidden="true">M</span></span>
+            </div>
+
+            <div class="tarjetas">
+              <div class="tarjeta" style="--acento:#1f3864"><span class="t-titulo">Órdenes abiertas</span><b class="t-valor" data-valor="ordenes">12</b><span class="t-detalle">1 en recepción · 3 esperando recambios</span></div>
+              <div class="tarjeta" style="--acento:#f2a33a"><span class="t-titulo">Peticiones de recambios</span><b class="t-valor" data-valor="peticiones">6</b><span class="t-detalle bien">1 disponible para entregar</span></div>
+              <div class="tarjeta" style="--acento:#6a3d8f"><span class="t-titulo">ITV y revisiones que vencen</span><b class="t-valor" data-valor="avisos">19</b><span class="t-detalle">9 ITV · 10 revisiones este mes</span></div>
+              <div class="tarjeta" style="--acento:#006994"><span class="t-titulo" data-titulo="mes">Facturado en noviembre · sin IVA</span><b class="t-valor" data-valor="mes">5.254,35 €</b><span class="t-detalle bien" data-detalle="mes">18 facturas</span></div>
+              <div class="tarjeta" style="--acento:#2e7d32"><span class="t-titulo" data-titulo="ano">Facturado en 2026 · sin IVA</span><b class="t-valor" data-valor="ano">68.688,74 €</b><span class="t-detalle bien" data-detalle="ano">282 facturas</span></div>
+              <div class="tarjeta" style="--acento:#c62828"><span class="t-titulo">Pendiente de cobro</span><b class="t-valor" data-valor="pendiente">5.794,58 €</b><span class="t-detalle mal">Vencido 2.406,94 € (8 recibos)</span></div>
+            </div>
+
+            <div class="zona">
+              <div class="bloque grafico">
+                <div class="grafico-cabecera">
+                  <span class="grafico-titulo" data-titulo="grafico">Facturado por meses (sin IVA)</span>
+                  <button type="button" class="tipo-boton" data-tipo-boton aria-haspopup="true" aria-expanded="false" aria-label="Tipo de gráfico" title="Tipo de gráfico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" fill="#2f80d1"/><rect x="10" y="6" width="4" height="14" fill="#f2a33a"/><rect x="16" y="9" width="4" height="11" fill="#2f80d1"/></svg></button>
+                  <ul class="tipo-menu" data-tipo-menu role="menu" hidden>
+                    <li><button type="button" role="menuitemradio" data-tipo="barras" aria-checked="true">Barras</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="apiladas" aria-checked="false">Barras apiladas</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="lineas" aria-checked="false">Líneas</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="areas" aria-checked="false">Áreas</button></li>
+                  </ul>
+                </div>
+                <div class="grafico-lienzo">
+                  <span class="leyenda"><i class="ant"></i><span data-anio-ant>2025</span><i class="act"></i><span data-anio>2026</span></span>
+                  <svg class="grafico-svg" role="img" aria-label="Gráfico de lo facturado cada mes, este año y el anterior"></svg>
+                </div>
+              </div>
+              <div class="bloque listas">
+                <div class="listas-cabecera">
+                  <div class="listas-pestanas" role="tablist" aria-label="Listas de inicio">
+                    <button type="button" role="tab" aria-selected="true" data-lista="ordenes">Órdenes abiertas (12)</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="clientes">Mejores clientes de <span data-anio>2026</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="vencidos">Recibos vencidos (8)</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="vendidos">Artículos más vendidos</button>
+                  </div>
+                  <button type="button" class="listas-flecha" data-desplazar="-1" aria-label="Pestañas anteriores">‹</button><button type="button" class="listas-flecha" data-desplazar="1" aria-label="Más pestañas">›</button>
+                </div>
+                <div class="lista-caja">
+                  <table class="lista" data-tabla="ordenes"><thead><tr><th>Orden</th><th>Vehículo</th><th class="ocultable">Cliente</th><th>Estado</th><th class="num">Días</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="clientes" hidden><thead><tr><th>Cliente</th><th class="num ocultable">Facturas</th><th class="num">Facturado</th><th class="num">% del total</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="vencidos" hidden><thead><tr><th>Cliente</th><th>Factura</th><th class="ocultable">Vencimiento</th><th class="num">Días</th><th class="num">Pendiente</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="vendidos" hidden><thead><tr><th>Artículo</th><th>Familia</th><th class="num">Unidades</th><th class="num">Importe</th></tr></thead><tbody></tbody></table>
+                </div>
+              </div>
+            </div>
+
+            <div class="pie-inicio">
+              <div class="atajos" aria-label="Atajos">
+                <span class="atajo"><img src="img/programa/atajo-l-vehiculos.webp" alt="Vehículos" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-l-articulos.webp" alt="Artículos" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-l-clientes.webp" alt="Clientes" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-l-ordenes.webp" alt="Órdenes de reparación" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-l-albaranes.webp" alt="Albaranes" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-l-facturas.webp" alt="Facturas" width="138" height="140"></span>
+              </div>
+              <div class="opciones-inicio">
+                <label><input type="checkbox" data-con-iva> Importes con IVA</label>
+                <button type="button" class="actualizar" data-actualizar aria-label="Volver a calcular los indicadores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5"/><path d="M5 3.5v4h4M19 20.5v-4h-4"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <p class="pie-captura">Recreación en directo de la pantalla de inicio, con el mismo fondo en movimiento que el programa. Cambia entre el menú de arriba y el lateral, abre el menú Maestros, cambia el tipo de gráfico con su botón, pasa por las listas o marca «Importes con IVA». Los datos son de ejemplo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ INCLUYE: presentado como una orden de reparación ============ -->
+<section class="seccion" id="incluye">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>Qué incluye</h2>
+      <p class="entradilla">Todo lo que pasa en tu taller, desde que el cliente deja el coche hasta que lo recoge y lo paga.</p>
+    </div>
+
+    <table class="lineas-factura">
+      <thead><tr><th scope="col">Concepto</th><th scope="col">Detalle</th></tr></thead>
+      <tbody>
+        <tr><td>Órdenes de reparación</td><td>Se abren por la matrícula, con la avería y la recepción: en espera, con cita, recoger piezas, avisar si hay imprevistos o valorada. Las líneas van separadas en repuestos y mano de obra, con plantillas, y varias órdenes de un cliente se facturan en una sola factura.</td></tr>
+        <tr><td>El mecánico, en el móvil</td><td>Las líneas del taller llegan al móvil del mecánico, que las va pasando por pendiente, asignado, iniciado, en pausa, terminado y verificado, con sus horas, fotos y firma.</td></tr>
+        <tr><td>Visor del taller</td><td>Para atender a un cliente que llama sin miedo a tocar nada: indicadores del cliente y del vehículo, tiempos de cada mecánico, peticiones, fotos y firma.</td></tr>
+        <tr><td>Peticiones de recambio</td><td>El mecánico pide la pieza desde el móvil y el recambista la avanza por pendiente, visto, pedido, disponible y entregado, con su aviso en la barra del programa.</td></tr>
+        <tr><td>Vehículos</td><td>Ficha técnica con bastidor, motor, neumáticos y códigos de radio y de llave. Vencimientos de ITV, revisión, distribución y tacógrafo en rojo, ámbar o verde, garantía, ficha técnica escaneada y cambio de dueño sin perder la historia.</td></tr>
+        <tr><td>Avisos de vencimientos</td><td>ITV, revisiones, distribución, garantía y tacógrafo a 7, 15, 30 o 60 días. Avisas por teléfono, WhatsApp o correo con el texto ya escrito, queda registrado y das la cita.</td></tr>
+        <tr><td>Vehículos de cortesía</td><td>Préstamos y reservas con kilómetros y combustible, condiciones de fianza, repostaje y retraso, contrato para firmar y fotos de entrega y devolución en el móvil.</td></tr>
+        <tr><td>Clientes</td><td>Particulares, empresas, flotas y renting, con seguro de crédito, sus vehículos, órdenes abiertas, lo facturado y lo pendiente. Cobros, WhatsApp, correo y mapa.</td></tr>
+        <tr><td>Presupuestos, albaranes y facturas</td><td>Presupuestos con su estado que pasan a orden, albaranes y facturas con el modelo, el bastidor y las órdenes facturadas. Rectificar, abonar o anular una factura emitida.</td></tr>
+        <tr><td>Recambios y almacén</td><td>Pedidos y reservas de piezas que se importan a la orden, stock, reservado y pedido, equivalencias, ubicación y número de serie.</td></tr>
+        <tr><td>Compras, cobros y pagos</td><td>Compras y gastos de proveedores, cobros, pagos, movimientos bancarios y resúmenes de deudas.</td></tr>
+        <tr><td>Informes y CRM</td><td>Informes del taller con repuestos y mano de obra por separado, ventas por artículo, rutas, posibles clientes y oportunidades.</td></tr>
+        <tr><td>Estadísticas y Agenda</td><td>Ventas y márgenes comparados con el año anterior, con gráficos. Agenda de citas y tareas con recordatorios.</td></tr>
+        <tr><td>Listas, copias y utilidades</td><td>Cualquier lista se busca, se filtra, se agrupa y se pasa a Excel. Copias de seguridad automáticas, gestor de documentos, reemplazar una matrícula en todos los documentos y menús para cada usuario.</td></tr>
+      </tbody>
+    </table>
+    <div class="total-factura" data-al-ver><span>TOTAL</span><strong>Todo tu taller en un programa</strong></div>
+  </div>
+</section>
+
+<!-- ============ PANTALLAS: escenas de vídeo (js/escenas.js) ============ -->
+<section class="seccion" id="pantallas">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>El programa, en marcha</h2>
+      <p class="entradilla">Un vistazo rápido a las pantallas de Pincho Talleres. Si quieres verlo con calma y con tu forma de trabajar, te lo enseñamos en una demostración.</p>
+    </div>
+
+    <figure class="cine" data-escenas>
+      <div class="cine-marco">
+        <canvas class="cine-lienzo" role="img" aria-label="Escenas del programa: una orden de reparación, el visor del taller, las peticiones de recambio, un vehículo y los avisos de vencimientos"></canvas>
+        <div class="cine-velo" aria-hidden="true"></div>
+        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">Una orden, de la recepción a la factura</span></p>
+        <div class="cine-progreso" aria-hidden="true"></div>
+        <button class="cine-pausa" type="button" aria-label="Pausar las escenas" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
+      <figcaption class="cine-pie">
+        <div><b>Órdenes</b><span>Repuestos y mano de obra, con el estado de cada trabajo.</span></div>
+        <div><b>El taller</b><span>Lo que hace cada mecánico y las piezas que esperan.</span></div>
+        <div><b>Vehículos</b><span>Su ficha y los vencimientos que llegan.</span></div>
+      </figcaption>
+    </figure>
+
+    <p class="nota">Imágenes reales del programa con un taller y datos de ejemplo.</p>
+  </div>
+</section>
+
+<!-- ============ NORMATIVA: facturas y documentos del taller ============ -->
+<section class="seccion" id="normativa">
+  <div class="contenedor dos-columnas normativa-cabecera">
+    <div>
+      <p class="antetitulo">Normativa</p>
+      <h2>Facturas al día con Hacienda y papeles claros para tus clientes</h2>
+      <p class="entradilla" style="margin-top:16px">Pincho Talleres hace las facturas como pide la Agencia Tributaria y saca los papeles que tu cliente firma, con los datos de tu taller.</p>
+      <ul class="marcas">
+        <li>Una factura emitida no se toca: se corrige con una rectificativa, que también puede dejarla sin efecto.</li>
+        <li>El resguardo de depósito recoge al dejar el vehículo los datos del cliente, el vehículo, la avería y lo que se va a hacer, sin precios, para que lo firme.</li>
+        <li>Tu número de registro industrial sale junto al NIF en facturas, albaranes, presupuestos y órdenes, con cualquier diseño.</li>
+      </ul>
+    </div>
+    <div class="papel-factura" data-al-ver role="img" aria-label="Ejemplo de orden de reparación con repuestos y mano de obra">
+      <div class="sello" aria-hidden="true">✓ Trabajo<br>verificado</div>
+      <header>
+        <div>
+          <div class="tipo">ORDEN OR-1284</div>
+          <div class="datos">Matrícula 1234 ZZZ · 86.420 km<br>Distribuciones Levante S. L.</div>
+        </div>
+      </header>
+      <table>
+        <tr><td>Kit de distribución</td><td>186,40 €</td></tr>
+        <tr><td>Bomba de agua</td><td>64,90 €</td></tr>
+        <tr><td>Mano de obra (3,5 h)</td><td>157,50 €</td></tr>
+      </table>
+      <div class="total">
+        <span class="vf">IVA incluido · próxima distribución avisada con 30 días</span>
+        <b>TOTAL<em>494,65 €</em></b>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor">
+    <div class="normas">
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-verifactu" aria-hidden="true">
+          <b>VERI<i>*</i>FACTU</b>
+          <span>Preparado</span>
+        </div>
+        <p class="estado listo">Facturas, cuando toque</p>
+        <h3>VERI*FACTU</h3>
+        <p>Si tu empresa lo activa, cada factura emitida se envía a la Agencia Tributaria y se imprime con su código QR. El Real Decreto-ley 43/2026 aplaza su obligación al 6 de octubre de 2028, pendiente de su convalidación en el Congreso. Llegue cuando llegue, se activa sin cambiar de programa.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/rd/2023/12/05/1007" target="_blank" rel="noopener">Real Decreto 1007/2023</a>
+          <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701" target="_blank" rel="noopener">Real Decreto-ley 43/2026</a>
+        </p>
+      </article>
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-electronica" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M8 10h32v24H8z"/><path d="M16 40h16M24 34v6"/><path d="M17 22l5 5 9-10"/></svg>
+          <span>SII</span>
+        </div>
+        <p class="estado bien">Si tu empresa lo usa</p>
+        <h3>Suministro Inmediato de Información</h3>
+        <p>Si tu empresa está en el SII, las facturas emitidas y recibidas se envían solas a la Agencia Tributaria casi al momento. Las empresas que están en el SII quedan fuera de VERI*FACTU.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/rd/2016/12/02/596" target="_blank" rel="noopener">Real Decreto 596/2016 (SII)</a>
+        </p>
+      </article>
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-antifraude" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M12 4h17l9 9v31H12z"/><path d="M29 4v9h9"/><path d="M18 24h12M18 31h12M18 38h7"/></svg>
+          <span>Documentos</span>
+        </div>
+        <p class="estado bien">Con los datos de tu taller</p>
+        <h3>Resguardo, presupuesto y contrato</h3>
+        <p>Resguardo de depósito para que el cliente firme al dejar el vehículo, presupuestos con su estado, contrato del vehículo de cortesía con sus condiciones, y facturas con el modelo, el bastidor y las órdenes facturadas.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/rd/2012/11/30/1619" target="_blank" rel="noopener">Real Decreto 1619/2012 (facturación)</a>
+        </p>
+      </article>
+    </div>
+    <p class="nota">Normativa a diciembre de 2026. Los distintivos de esta sección son ilustrativos y no son logotipos oficiales de la Agencia Tributaria.</p>
+  </div>
+</section>
+
+<!-- ============ DÓNDE TRABAJAR: RED LOCAL O NUBE ============ -->
+<section class="seccion" id="donde">
+  <div class="contenedor">
+    <div class="cabecera">
+      <p class="antetitulo">Tu oficina o la nube</p>
+      <h2>Trabaja donde te venga mejor</h2>
+      <p class="entradilla">Pincho Talleres se adapta a tu forma de trabajar: en los ordenadores de tu oficina o en la nube, para entrar desde cualquier sitio. Tú eliges, y puedes cambiar más adelante.</p>
+    </div>
+    <div class="modos">
+      <article class="modo" data-al-ver>
+        <div class="modo-icono" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="5" y="8" width="24" height="17" rx="2"/><path d="M13 31h8M17 25v6"/><rect x="31" y="6" width="12" height="28" rx="2"/><path d="M35 12h4M35 17h4"/><path d="M17 31v6h20v-3M17 37H9v4M37 37h4v4"/></svg>
+        </div>
+        <p class="estado bien">Sin cuota mensual</p>
+        <h3>En tu red local</h3>
+        <p>El programa y los datos se quedan en los ordenadores de tu oficina. Un equipo hace de servidor y el resto trabaja a la vez sobre los mismos datos, sin depender de internet para trabajar.</p>
+        <ul class="ventajas">
+          <li>Uno o varios puestos dentro de la oficina</li>
+          <li>Tus datos, en tus equipos</li>
+          <li>Sin gastos fijos por el servicio</li>
+        </ul>
+      </article>
+      <article class="modo modo-nube" data-al-ver>
+        <div class="modo-icono" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M14 36h22a8 8 0 0 0 1-15.9A12 12 0 0 0 14.3 17 9.5 9.5 0 0 0 14 36z"/><rect x="18.5" y="24" width="11" height="8" rx="1.5"/><path d="M20.5 24v-2.5a3.5 3.5 0 0 1 7 0V24"/></svg>
+        </div>
+        <p class="estado listo">Opcional, con cuota mensual</p>
+        <h3>En la nube, con AWS</h3>
+        <p>Si necesitas trabajar fuera de la oficina, el programa puede funcionar en los servidores de Amazon Web Services (AWS), la plataforma en la nube más utilizada del mundo, con la máxima seguridad. Entras desde cualquier lugar y a cualquier hora, con la misma información que en la oficina.</p>
+        <ul class="ventajas">
+          <li>Desde casa, de viaje o desde otra sede</li>
+          <li>Disponible las 24 horas, todos los días</li>
+          <li>La seguridad profesional de AWS</li>
+        </ul>
+        <p class="modo-nota">Esta opción tiene un coste mensual por el servicio en la nube. Te lo calculamos sin compromiso según los puestos que necesites.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO EMPEZAR ============ -->
+<section class="seccion seccion-niebla" id="como-empezar">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>Cómo empezar</h2>
+      <p class="entradilla">Te acompañamos desde el primer día, también si vienes de otro programa.</p>
+    </div>
+    <ol class="pasos" data-al-ver>
+      <li><h3>Hablamos</h3><p>Nos cuentas cómo trabaja tu taller y te enseñamos el programa con un taller de ejemplo.</p></li>
+      <li><h3>Lo instalamos</h3><p>En los ordenadores de la oficina y en los móviles de los mecánicos, con los datos de tu taller y tu logotipo.</p></li>
+      <li><h3>Pasamos tus datos</h3><p>Clientes, artículos y proveedores desde tu programa anterior, para seguir sin perder nada.</p></li>
+      <li><h3>Seguimos contigo</h3><p>Asistencia remota cuando la necesites, copias de seguridad y actualizaciones automáticas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="seccion" id="preguntas">
+  <div class="contenedor">
+    <div class="cabecera"><h2>Preguntas frecuentes</h2></div>
+    <div class="preguntas">
+      <details><summary>¿Para qué talleres es?</summary><p>Para talleres de automoción de coches, camiones o motos. El programa se adapta al tipo de taller con su logotipo y sus nombres, y funciona igual en los tres.</p></details>
+      <details><summary>¿Los mecánicos necesitan ordenador?</summary><p>No. Las líneas de trabajo de cada orden les llegan al móvil, donde marcan cuándo empiezan, paran o terminan, piden recambios y hacen fotos. En la oficina lo ves al momento.</p></details>
+      <details><summary>¿Avisa de la ITV y las revisiones?</summary><p>Sí. Cada vehículo guarda sus vencimientos de ITV, revisión, distribución, garantía y tacógrafo, y el programa te enseña los que llegan en 7, 15, 30 o 60 días para avisar al cliente por teléfono, WhatsApp o correo.</p></details>
+      <details><summary>¿Cumple con VERI*FACTU y el SII?</summary><p>Las facturas están preparadas para VERI*FACTU, que el Real Decreto-ley 43/2026 ha aplazado al 6 de octubre de 2028 (pendiente de su convalidación en el Congreso). Si tu empresa está en el SII, las facturas se envían solas a la Agencia Tributaria.</p></details>
+      <details><summary>¿Puedo usarlo fuera de la oficina?</summary><p>Sí. Además de en tu red local, el programa puede funcionar en la nube de Amazon Web Services (AWS), de forma segura, para entrar desde cualquier lugar y a cualquier hora. Es una opción con una cuota mensual por el servicio en la nube; si no la necesitas, trabajas en tu red local sin gastos fijos.</p></details>
+      <details><summary>¿Puedo traer los datos de mi programa actual?</summary><p>Sí. Estudiamos tu caso y pasamos clientes, vehículos, artículos y, si se puede, el histórico de reparaciones.</p></details>
+      <details><summary>¿Está ya disponible?</summary><p>Está en la fase final de desarrollo. Si te interesa, escríbenos y te avisamos para que seas de los primeros en probarlo.</p></details>
+    </div>
+
     <div style="margin-top:72px">
-      <h2 style="font-size:1.35rem;margin-bottom:16px">La familia Pincho</h2>
+      <h3 style="margin-bottom:16px">Otros programas de la familia Pincho</h3>
+      <!-- Cuando cada programa tenga su web, cambia aquí su enlace -->
       <ul class="familia">
         <li><a href="https://pinchofacturacion.es"><img src="img/familia/facturacion.webp" alt="" width="96" height="96" loading="lazy"><span>Facturación</span></a></li>
         <li><a href="https://pinchotpv.es"><img src="img/familia/tpv.webp" alt="" width="96" height="96" loading="lazy"><span>TPV</span></a></li>
-        <li class="actual"><span class="ficha" aria-current="page"><img src="img/familia/talleres.webp" alt="" width="96" height="96"><span>Talleres</span></span></li>
+        <li class="actual"><span class="ficha" aria-current="page"><img src="img/familia/talleres.webp" alt="" width="96" height="96" loading="lazy"><span>Talleres</span></span></li>
         <li><a href="https://octaviogarciaorts.es"><img src="img/familia/almacen.webp" alt="" width="96" height="96" loading="lazy"><span>Almacén</span></a></li>
         <li><a href="https://pinchoresiduos.es"><img src="img/familia/residuos.webp" alt="" width="96" height="96" loading="lazy"><span>Residuos</span></a></li>
         <li><a href="https://octaviogarciaorts.es"><img src="img/familia/control-horario.webp" alt="" width="96" height="96" loading="lazy"><span>Control horario</span></a></li>
@@ -48,10 +437,42 @@
     </div>
   </div>
 </section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="seccion contacto" id="contacto">
+  <div class="contenedor dos-columnas">
+    <div>
+      <h2>¿Lo vemos juntos?</h2>
+      <p class="entradilla">Cuéntanos a qué se dedica tu empresa y te enseñamos el programa sin compromiso.</p>
+      <ul class="datos-contacto">
+        <li><img src="img/iconos/correo.webp" alt="" width="64" height="64"><span><small>Correo</small><a href="mailto:correo@octaviogarciaorts.es">correo@octaviogarciaorts.es</a></span></li>
+        <li><img src="img/iconos/movil.webp" alt="" width="64" height="64"><span><small>Móvil</small><a href="tel:+34637442106">637 442 106</a></span></li>
+        <li><img src="img/iconos/telefono.webp" alt="" width="64" height="64"><span><small>Teléfono</small><a href="tel:+34966091133">96 609 11 33</a></span></li>
+      </ul>
+    </div>
+    <form class="formulario" id="formulario-contacto" data-correo="correo@octaviogarciaorts.es">
+      <div class="fila">
+        <label>Nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Empresa<input name="empresa" autocomplete="organization"></label>
+      </div>
+      <div class="fila">
+        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label>Motivo
+          <select name="motivo"><option>Quiero una demostración</option><option>Quiero probarlo</option><option>Pedir presupuesto</option><option>Otra consulta</option></select>
+        </label>
+      </div>
+      <label>Mensaje<textarea name="mensaje" rows="4"></textarea></label>
+      <button class="boton boton-naranja" type="submit">Preparar el correo</button>
+      <p class="letra-pequena">Se abrirá tu programa de correo con el mensaje escrito para que lo envíes. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+    </form>
+  </div>
+</section>
+
 </main>
+
 <footer class="pie">
   <div class="contenedor">
-    <div>© 2026 Octavio García Orts</div>
+    <div>© <span id="anio">2026</span> Octavio García Orts</div>
     <nav aria-label="Legal">
       <a href="https://octaviogarciaorts.es">octaviogarciaorts.es</a>
       <a href="aviso-legal.html">Aviso legal</a>
@@ -59,6 +480,9 @@
     </nav>
   </div>
 </footer>
+
+<script src="js/principal.js"></script>
 <script src="js/movimiento.js"></script>
+<script src="js/escenas.js"></script>
 </body>
 </html>

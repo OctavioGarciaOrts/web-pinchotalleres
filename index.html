@@ -28,7 +28,7 @@
 <header class="barra">
   <div class="contenedor">
     <a class="marca" href="#">
-      <img src="img/logo-128.webp" alt="" width="58" height="58">
+      <img src="img/logo-128.webp" alt="" width="58" height="58" data-tipo-img="img/logo-128.webp|img/logo-camiones-128.webp|img/logo-motos-128.webp">
       <span>Pincho <b>Talleres</b></span>
     </a>
     <button class="boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
@@ -51,17 +51,27 @@
 <!-- ============ PORTADA: el programa tal cual es ============ -->
 <section class="portada">
   <div class="contenedor">
-   <div class="portada-arriba">
-    <div class="portada-logo" data-logo>
+   <div class="portada-arriba" data-tipo-grupo>
+    <!-- Coches, camiones y motos: el logotipo cambia solo (js/tipos.js) y los botones fijan uno -->
+    <div class="portada-tipos">
+     <div class="portada-logo" data-logo>
       <span class="halo" aria-hidden="true"></span>
-      <img src="img/logo-512.webp" alt="Logotipo de Pincho Talleres" width="512" height="512" draggable="false">
+      <img src="img/logo-512.webp" alt="Logotipo de Pincho Talleres para coches" width="512" height="512" draggable="false"
+        data-alterna="img/logo-512.webp|img/logo-camiones-512.webp|img/logo-motos-512.webp"
+        data-alterna-alt="Logotipo de Pincho Talleres para coches|Logotipo de Pincho Talleres para camiones|Logotipo de Pincho Talleres para motos">
       <span class="brillo" aria-hidden="true"></span>
+     </div>
+     <div class="tipos" data-tipos role="group" aria-label="Tipo de taller">
+      <button type="button" data-tipo="0" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5v-3.2l2.1-4A2 2 0 0 1 6.9 7.2h8.3a2 2 0 0 1 1.6.8l2.4 3.2 1.6.5a1.4 1.4 0 0 1 1 1.3v2.5"/><path d="M8.6 16.2h6.8M3.5 11.6h17"/><circle cx="6.5" cy="16.2" r="2"/><circle cx="17.5" cy="16.2" r="2"/></svg>Coches</button>
+      <button type="button" data-tipo="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.3V6.2h11.2v10.1M13.7 9.2h3.9l3 3.6v3.5h-1.3M8.6 16.3h6.6"/><path d="M15.6 9.4v3.4h4.6"/><circle cx="6.5" cy="16.6" r="2"/><circle cx="17.3" cy="16.6" r="2"/></svg>Camiones</button>
+      <button type="button" data-tipo="2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="15.5" r="3.2"/><circle cx="18.5" cy="15.5" r="3.2"/><path d="M5.5 15.5l3.6-5.6h5.3l4.1 5.6M8.5 9.9H5.6M14.4 9.9l1.2-3.1h2.2M10.2 15.5h4.4l-1.8-5.6"/></svg>Motos</button>
+     </div>
     </div>
     <div class="portada-texto">
       <p class="antetitulo"><span>Pincho</span> Talleres · programa para Windows</p>
       <h1 data-palabras>Tu taller en orden, de la recepción a la factura</h1>
       <p class="rotativo" aria-hidden="true">Todo en uno: <span class="rotativo-caja"><span data-rotar="órdenes|vehículos|recambios|ITV|cortesía|presupuestos|facturas|cobros">órdenes</span></span></p>
-      <p class="entradilla">Pincho Talleres lleva las órdenes de reparación, el trabajo de cada mecánico desde el móvil, las piezas que faltan, los coches de cortesía y los avisos de ITV y revisiones, junto con presupuestos, facturas, almacén y cobros, en un solo programa para Windows. Para talleres de coches, camiones o motos.</p>
+      <p class="entradilla">Pincho Talleres lleva las órdenes de reparación, el trabajo de cada mecánico desde el móvil, las piezas que faltan, los coches de cortesía y los avisos de ITV y revisiones, junto con presupuestos, facturas, almacén y cobros, en un solo programa para Windows. Para talleres de <span class="tipo-marca" data-tipo-marca="0">coches</span>, <span class="tipo-marca" data-tipo-marca="1">camiones</span> o <span class="tipo-marca" data-tipo-marca="2">motos</span>.</p>
       <div class="acciones">
         <a class="boton boton-principal" href="#contacto">Pedir una demostración</a>
         <a class="boton-ver" href="#pantallas">
@@ -219,7 +229,7 @@
   <div class="contenedor">
     <div class="cabecera">
       <h2>Qué incluye</h2>
-      <p class="entradilla">Todo lo que pasa en tu taller, desde que el cliente deja el coche hasta que lo recoge y lo paga.</p>
+      <p class="entradilla">Todo lo que pasa en tu taller, desde que el cliente deja <span data-tipo-texto="el coche|el camión|la moto">el coche</span> hasta que <span data-tipo-texto="lo|lo|la">lo</span> recoge y lo paga.</p>
     </div>
 
     <table class="lineas-factura">
@@ -567,6 +577,7 @@
 <script src="js/principal.js"></script>
 <script src="js/movimiento.js"></script>
 <script src="js/bola.js"></script>
+<script src="js/tipos.js"></script>
 <script src="js/escenas.js"></script>
 </body>
 </html>

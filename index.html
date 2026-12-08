@@ -275,6 +275,50 @@
   </div>
 </section>
 
+<!-- ============ PINCHO ÓRDENES: la aplicación del taller (y el Visor de Órdenes) ============ -->
+<section class="seccion seccion-niebla apartado" id="ordenes">
+  <div class="contenedor apartado-rejilla">
+    <div class="apartado-texto">
+      <div class="apartado-marca">
+        <img src="img/ordenes.webp" alt="" width="120" height="120" loading="lazy">
+        <div>
+          <p class="estado bien">En marcha en talleres</p>
+          <p class="apartado-para">Trabaja con Pincho Talleres</p>
+        </div>
+      </div>
+      <h2>Pincho Órdenes</h2>
+      <p class="entradilla">La aplicación del taller para el móvil, la tableta y el ordenador. El jefe de taller reparte el trabajo en un tablero, cada mecánico ve en el móvil solo lo suyo y el tiempo de cada reparación se apunta solo.</p>
+      <ul class="ventajas destacados">
+        <li>Tablero con una columna por mecánico: repartes los trabajos arrastrándolos y marcas prioridades.</li>
+        <li>El mecánico empieza, pausa con su motivo y termina desde el móvil, y el tiempo queda registrado.</li>
+        <li>Recepción del vehículo en la tableta: matrícula con la cámara, kilómetros, avería, fotos y firma del cliente. La orden sale al momento.</li>
+        <li>Fotos y vídeos en la orden, y peticiones de recambios al almacén con su estado: vista, pedida, disponible y entregada.</li>
+        <li>Avisos con sonido aunque el móvil esté en reposo, con una franja de silencio.</li>
+        <li>Estadística de tiempos por mecánico y por trabajo, para imprimir, en PDF o en Excel.</li>
+        <li>Vehículos de cortesía con fotos, combustible, kilómetros, firma y reservas.</li>
+      </ul>
+      <p class="apartado-nota">Cada uno ve lo suyo: responsable, mecánicos, recambista, recepción y facturación. Para Windows y Android, y también para talleres de una o dos personas.</p>
+      <div class="apartado-extra">
+        <img src="img/visor.webp" alt="" width="64" height="64" loading="lazy">
+        <p><b>Visor de Órdenes.</b> Desde Pincho Talleres, con la tecla F12, ves la orden entera de un vistazo: líneas, tiempos, fotos, documentos, pedidos y factura, con sus gráficos y su hoja para imprimir.</p>
+      </div>
+    </div>
+    <figure class="cine" data-escenas>
+      <script type="application/json" class="cine-guion">{ "fotos": { "visor": "img/escenas/or-visor.webp", "terminada": "img/escenas/or-terminada.webp", "hoja": "img/escenas/or-hoja.webp" }, "grupos": [ "La orden entera, de un vistazo", "Tiempos y estado de cada trabajo", "La hoja de la orden, lista para imprimir" ], "tomas": [ { "foto": "visor", "grupo": 0, "z": [ 1.45, 1.15 ], "c": [ [ 0.25, 0.15 ], [ 0.45, 0.35 ] ] }, { "foto": "visor", "grupo": 1, "z": [ 1.15, 1.35 ], "c": [ [ 0.5, 0.75 ], [ 0.75, 0.8 ] ] }, { "foto": "terminada", "grupo": 1, "z": [ 1.35, 1.1 ], "c": [ [ 0.2, 0.75 ], [ 0.5, 0.55 ] ] }, { "foto": "hoja", "grupo": 2, "z": [ 1.4, 1.15 ], "c": [ [ 0.3, 0.2 ], [ 0.5, 0.5 ] ] } ], "efectos": [ "barrido", "iris", "persiana", "mosaico" ] }</script>
+      <div class="cine-marco">
+        <canvas class="cine-lienzo" role="img" aria-label="Escenas del Visor de Órdenes: el resumen de una orden en curso con sus importes y gráficos, una orden terminada y la hoja impresa de la orden"></canvas>
+        <div class="cine-velo" aria-hidden="true"></div>
+        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">La orden entera, de un vistazo</span></p>
+        <div class="cine-progreso" aria-hidden="true"></div>
+        <button class="cine-pausa" type="button" aria-label="Pausar las escenas" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
+      <figcaption class="nota">Imágenes reales del Visor de Órdenes con un taller y unos clientes de ejemplo.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ============ PINCHO AGENDA: la agenda común a toda la familia Pincho ============ -->
 <section class="seccion seccion-niebla apartado" id="agenda">
   <div class="contenedor apartado-rejilla">
@@ -298,17 +342,17 @@
       </ul>
     </div>
     <figure class="cine" data-escenas>
-      <script type="application/json" class="cine-guion">{"fotos": {"cita": "img/escenas/ag-cita.webp", "huecos": "img/escenas/ag-huecos.webp", "calendario": "img/escenas/ag-calendario.webp", "google": "img/escenas/ag-google.webp", "duraciones": "img/escenas/ag-duraciones.webp"}, "grupos": ["Una cita nueva en segundos", "El primer hueco libre", "Cada trabajo, su duración", "Tu horario, a tu manera", "Con Google Calendar, si quieres"], "tomas": [{"foto": "cita", "grupo": 0, "z": [1.45, 1.15], "c": [[0.3, 0.3], [0.45, 0.45]]}, {"foto": "cita", "grupo": 0, "z": [1.2, 1.4], "c": [[0.6, 0.75], [0.85, 0.95]]}, {"foto": "huecos", "grupo": 1, "z": [1.3, 1.08], "c": [[0.3, 0.35], [0.5, 0.5]]}, {"foto": "duraciones", "grupo": 2, "z": [1.45, 1.2], "c": [[0.5, 0.45], [0.7, 0.55]]}, {"foto": "calendario", "grupo": 3, "z": [1.35, 1.12], "c": [[0.3, 0.3], [0.55, 0.5]]}, {"foto": "google", "grupo": 4, "z": [1.4, 1.15], "c": [[0.6, 0.35], [0.55, 0.5]]}], "efectos": ["barrido", "iris", "persiana", "mosaico", "barrido", "iris"]}</script>
+      <script type="application/json" class="cine-guion">{"fotos": {"semana": "img/escenas/ag-semana.webp", "dia": "img/escenas/ag-dia.webp", "cita": "img/escenas/ag-cita.webp", "laboral": "img/escenas/ag-laboral.webp", "huecos": "img/escenas/ag-huecos.webp", "google": "img/escenas/ag-google.webp", "duraciones": "img/escenas/ag-duraciones.webp"}, "grupos": ["Toda la semana de un vistazo", "Cada cita con su vehículo y su orden", "Una cita, todos sus datos", "El primer hueco libre", "Cada trabajo, su duración", "Con Google Calendar, si quieres"], "tomas": [{"foto": "semana", "grupo": 0, "z": [1.35, 1.1], "c": [[0.3, 0.3], [0.55, 0.45]]}, {"foto": "laboral", "grupo": 0, "z": [1.1, 1.3], "c": [[0.7, 0.5], [0.6, 0.35]]}, {"foto": "dia", "grupo": 1, "z": [1.5, 1.25], "c": [[0.45, 0.4], [0.6, 0.45]]}, {"foto": "cita", "grupo": 2, "z": [1.4, 1.15], "c": [[0.3, 0.2], [0.45, 0.5]]}, {"foto": "huecos", "grupo": 3, "z": [1.3, 1.08], "c": [[0.3, 0.35], [0.5, 0.5]]}, {"foto": "duraciones", "grupo": 4, "z": [1.45, 1.2], "c": [[0.5, 0.45], [0.7, 0.55]]}, {"foto": "google", "grupo": 5, "z": [1.4, 1.15], "c": [[0.6, 0.35], [0.55, 0.5]]}], "efectos": ["barrido", "iris", "persiana", "mosaico", "barrido", "iris", "persiana"]}</script>
       <div class="cine-marco">
-        <canvas class="cine-lienzo" role="img" aria-label="Escenas de Pincho Agenda: una cita nueva, el buscador de huecos libres, la duración de cada trabajo, el horario de la agenda y la conexión con Google Calendar"></canvas>
+        <canvas class="cine-lienzo" role="img" aria-label="Escenas de Pincho Agenda: la semana y el día llenos de citas, una cita con su vehículo, el buscador de huecos libres y la conexión con Google Calendar"></canvas>
         <div class="cine-velo" aria-hidden="true"></div>
-        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">Una cita nueva en segundos</span></p>
+        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">Toda la semana de un vistazo</span></p>
         <div class="cine-progreso" aria-hidden="true"></div>
         <button class="cine-pausa" type="button" aria-label="Pausar las escenas" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
         </button>
       </div>
-      <figcaption class="nota">Imágenes reales de la agenda.</figcaption>
+      <figcaption class="nota">Imágenes reales de la agenda con citas de ejemplo.</figcaption>
     </figure>
   </div>
 </section>

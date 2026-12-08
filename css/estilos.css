@@ -935,5 +935,3 @@ main { overflow-x: clip; }
 @media (max-width: 900px) { .portada-tipos { grid-row: 1; grid-column: 1; } .portada-tipos .portada-logo { width: min(62vw, 250px); } }
 @media (max-width: 420px) { .tipos button { padding: 7px 12px 7px 9px; font-size: .92rem; } .tipos svg { width: 20px; height: 20px; } }
 
-/* ---------- WhatsApp en los datos de contacto (icono en img/iconos/whatsapp.webp, como los demás) ---------- */
-.dato-whatsapp a { color: #5be38f; }
